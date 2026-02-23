@@ -23,7 +23,9 @@ void main() {
   // with the provided parameters and components.
   runApp(
     Document(
-      title: 'rozpocet_cr',
+      lang: 'cs',
+      title: 'Státní rozpočet z peněženky',
+      meta: {'viewport': 'width=device-width, initial-scale=1.0'},
       styles: [
         // Special import rule to include to another css file.
         css.import('https://fonts.googleapis.com/css?family=Roboto'),
@@ -41,7 +43,54 @@ void main() {
         ),
         css('h1').styles(margin: .unset, fontSize: 4.rem),
       ],
-      head: [],
+      head: [
+        meta(
+          attributes: {'http-equiv': 'X-UA-Compatible', 'content': 'ie=edge'},
+        ),
+
+        meta(name: 'fediverse:creator', content: '@filiph@mastodon.social'),
+
+        meta(
+          attributes: {
+            'property': 'og:title',
+            'content': 'Státní rozpočet z peněženky',
+          },
+        ),
+        meta(
+          attributes: {
+            'property': 'og:url',
+            'content': 'https://fajfka.cz/rozpocet/',
+          },
+        ),
+        meta(
+          attributes: {
+            'property': 'og:description',
+            'content':
+                'Málokdo z nás nosí po kapsách miliardy, a tak je skoro nemožné si představit, co znamenají jednotlivé položky státního rozpočtu.',
+          },
+        ),
+        meta(
+          attributes: {
+            'property': 'og:image',
+            'content': 'https://fajfka.cz/rozpocet/social-image.jpg',
+          },
+        ),
+        meta(attributes: {'property': 'og:type', 'content': 'article'}),
+        meta(attributes: {'property': 'og:site_name', 'content': 'fajfka.cz'}),
+
+        meta(name: 'twitter:card', content: 'summary_large_image'),
+        meta(name: 'twitter:title', content: 'Státní rozpočet z peněženky'),
+        meta(
+          name: 'twitter:description',
+          content:
+              'Málokdo z nás nosí po kapsách miliardy, a tak je skoro nemožné si představit, co znamenají jednotlivé položky státního rozpočtu.',
+        ),
+        meta(
+          name: 'twitter:image',
+          content: 'https://fajfka.cz/rozpocet/social-image.jpg',
+        ),
+        meta(name: 'twitter:site', content: '@filiphracek'),
+      ],
       body: App(),
     ),
   );
