@@ -137,9 +137,10 @@ class AppState extends State<App> {
           div(classes: 'input-row', [
             input(
               id: 'tax-input',
-              type: InputType.number,
+              type: InputType.text,
               value: inputText,
-              onChange: (value) => onTaxChanged(value.toString()),
+              onInput: (value) => onTaxChanged(value.toString()),
+              attributes: {'inputmode': 'numeric'},
             ),
             span(classes: 'currency-label', [Component.text(' Kč')]),
           ]),
@@ -165,7 +166,7 @@ class AppState extends State<App> {
             id: 'custom-name',
             type: InputType.text,
             value: customItemName == "Vlastní položka" ? "" : customItemName,
-            onChange: (val) => onCustomItemNameChanged(val.toString()),
+            onInput: (val) => onCustomItemNameChanged(val.toString()),
             attributes: {'placeholder': 'Vlastní položka'},
           ),
         ]),
@@ -175,12 +176,22 @@ class AppState extends State<App> {
           ]),
           input(
             id: 'custom-value',
-            type: InputType.number,
+            type: InputType
+                .text, // Text type allows invalid characters to stay visible
             value: customItemValueStr == "0" ? "" : customItemValueStr,
-            onChange: (val) => onCustomItemValueChanged(val.toString()),
-            attributes: {'step': '0.01'},
+            onInput: (val) => onCustomItemValueChanged(val.toString()),
+            attributes: {
+              'placeholder': '0.00',
+              'inputmode': 'decimal',
+            }, // Hint for mobile keyboards
           ),
         ]),
+        if (double.tryParse(customItemValueStr.replaceAll(',', '.')) == null &&
+            customItemValueStr.isNotEmpty &&
+            customItemValueStr != "0")
+          div(classes: 'error-message', [
+            Component.text('Zadejte prosím platné číslo.'),
+          ]),
       ]),
 
       // Render custom item card below builder
