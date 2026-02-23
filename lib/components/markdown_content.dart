@@ -10,10 +10,10 @@ class MarkdownHeader extends StatelessComponent {
       h1([Component.text('Státní rozpočet z peněženky')]),
       p([
         span(classes: 'highlight', [
-          Component.text('Málokdo z nás nosí po kapsách miliardy,'),
+          Component.text('Nikdo z nás nenosí po kapsách miliardy,'),
         ]),
         Component.text(
-          ' a tak je skoro nemožné si představit, co znamenají jednotlivé položky státního rozpočtu. '
+          ' a tak je těžké si představit, co znamenají jednotlivé položky státního rozpočtu. '
           'Je 13½ miliard Kč na hasiče hodně, nebo málo? '
           'Naštěstí na to existuje jednoduchý trik:',
         ),
@@ -54,7 +54,7 @@ class MarkdownFooter extends StatelessComponent {
     return div(classes: 'markdown-footer', [
       p([
         Component.text(
-          'Díky, že jste dočetli až sem. Pokud se vám projekt líbí, prosím sdílejte ho s vašimi blízkými.',
+          'Díky, že jste dočetli až sem. Pokud se vám projekt líbí, prosím sdílejte ho dál.',
         ),
       ]),
       p(classes: 'signature', [Component.text('— Filip Hráček, únor 2026')]),

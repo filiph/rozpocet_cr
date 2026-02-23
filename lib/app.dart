@@ -117,7 +117,7 @@ class AppState extends State<App> {
             onSelected: onTaxChanged,
           ),
           PresetLink(
-            label: 'Průměrný občan ČR (včetně dětí a důchodců)',
+            label: 'Průměrný občan ČR (viz dole)',
             amountStr: '3354',
             onSelected: onTaxChanged,
           ),
