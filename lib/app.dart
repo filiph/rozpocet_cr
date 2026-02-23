@@ -253,11 +253,13 @@ class AppState extends State<App> {
     ),
     css('.input-group input').styles(
       raw: {
-        'font-size': '24px',
-        'padding': '12px 24px',
+        'font-size': '20px',
+        'padding': '10px 16px',
         'border-radius': '12px',
         'border': '2px solid #CBD5E1',
-        'width': '200px',
+        'width': '100%',
+        'max-width': '180px',
+        'box-sizing': 'border-box',
         'text-align': 'center',
         'font-weight': '700',
         'color': '#0F172A',
@@ -266,6 +268,7 @@ class AppState extends State<App> {
         'outline': 'none',
       },
     ),
+    css('#custom-name').styles(raw: {'max-width': '250px'}),
     css('.input-group input:focus').styles(raw: {'border-color': '#3B82F6'}),
     css('.input-row').styles(
       raw: {
@@ -338,11 +341,20 @@ class AppState extends State<App> {
       '.custom-item-builder .input-group',
     ).styles(raw: {'align-items': 'flex-start', 'gap': '8px'}),
     css('.custom-item-builder .input-group input').styles(
-      raw: {'width': '100%', 'max-width': '400px', 'text-align': 'left'},
+      raw: {'width': '100%', 'max-width': '250px', 'text-align': 'left'},
     ),
     css('.card-list').styles(
       raw: {'display': 'flex', 'flex-direction': 'column', 'gap': '24px'},
     ),
+
+    // Mobile responsive adjustments
+    css(':root').styles(raw: {'--money-scale': '1'}),
+    css.media(MediaQuery.screen(maxWidth: 600.px), [
+      css(':root').styles(raw: {'--money-scale': '0.5'}),
+      css(
+        '.ministry-stats',
+      ).styles(raw: {'align-items': 'flex-start !important'}),
+    ]),
 
     // Import Inter font
     css.import(

@@ -90,15 +90,25 @@ class MoneyDisplay extends StatelessComponent {
     css('.money-item.coin').styles(raw: {'border-radius': '50%'}),
 
     // Scale properties
-    css('.money-item.note').styles(raw: {'height': '80px', 'width': 'auto'}),
+    css('.money-item.note').styles(
+      raw: {'height': 'calc(80px * var(--money-scale, 1))', 'width': 'auto'},
+    ),
     css(
       '.money-display.compact .money-item.note',
-    ).styles(raw: {'height': '50px'}),
+    ).styles(raw: {'height': 'calc(50px * var(--money-scale, 1))'}),
 
-    css('.money-item.coin').styles(raw: {'height': '50px', 'width': '50px'}),
-    css(
-      '.money-display.compact .money-item.coin',
-    ).styles(raw: {'height': '32px', 'width': '32px'}),
+    css('.money-item.coin').styles(
+      raw: {
+        'height': 'calc(50px * var(--money-scale, 1))',
+        'width': 'calc(50px * var(--money-scale, 1))',
+      },
+    ),
+    css('.money-display.compact .money-item.coin').styles(
+      raw: {
+        'height': 'calc(32px * var(--money-scale, 1))',
+        'width': 'calc(32px * var(--money-scale, 1))',
+      },
+    ),
 
     css('.money-item.denom-1').styles(raw: {'height': '40px', 'width': '40px'}),
     css('.money-item.denom-2').styles(raw: {'height': '42px', 'width': '42px'}),
