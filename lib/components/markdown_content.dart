@@ -1,0 +1,112 @@
+import 'package:jaspr/jaspr.dart';
+import 'package:jaspr/dom.dart';
+
+class MarkdownHeader extends StatelessComponent {
+  const MarkdownHeader({super.key});
+
+  @override
+  Component build(BuildContext context) {
+    return div(classes: 'markdown-header', [
+      h1([Component.text('Státní rozpočet z peněženky')]),
+      p([
+        Component.text(
+          'Málokdo z nás nosí po kapsách miliardy, a tak je skoro nemožné si představit, co znamenají jednotlivé položky státního rozpočtu.',
+        ),
+      ]),
+      p([Component.text('Naštěstí na to existuje jednoduchý trik:')]),
+      ol([
+        li([
+          Component.text(
+            'Zjistit, kolik průměrný Čech platí do státní pokladny každý týden (tzv. "daňový příjem na osobu/rok").',
+          ),
+        ]),
+        li([
+          Component.text(
+            'Tuhle částku rozdělit tak, jak ji dělí státní rozpočet.',
+          ),
+        ]),
+      ]),
+      p([
+        Component.text(
+          'Tím se člověk dostane na obnosy, se kterými se aspoň jednou za čas setká. Místo miliard jsme na desetikorunách až tisícikorunách. Takové obnosy máme občas i v peněžence, a dokážeme si představit, co by se za ně dalo koupit.',
+        ),
+      ]),
+      p([
+        Component.text(
+          'Jestli chcete, aby obnosy blíže odpovídaly tomu, co zaplatíte konkrétně vy na daních, stačí změnit políčko níže.',
+        ),
+      ]),
+    ]);
+  }
+}
+
+class MarkdownFooter extends StatelessComponent {
+  const MarkdownFooter({super.key});
+
+  @override
+  Component build(BuildContext context) {
+    return div(classes: 'markdown-footer', [
+      h3([Component.text('Zdroje:')]),
+      ul([
+        li([
+          Component.text('výdaje'),
+          ul([
+            li([
+              Component.text('vládní '),
+              a(
+                href:
+                    'https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2025/vlada-schvalila-navrh-statniho-rozpoctu-na-rok-202-61433',
+                [Component.text('rozpočet na rok 2026')],
+              ),
+            ]),
+          ]),
+        ]),
+        li([
+          Component.text(
+            'průměrný příjem do státního rozpočtu na jednoho Čecha',
+          ),
+          ul([
+            li([
+              Component.text('celkové příjmy státu z '),
+              a(
+                href:
+                    'https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2025/vlada-schvalila-navrh-statniho-rozpoctu-na-rok-202-61433',
+                [Component.text('rozpočtu na rok 2026')],
+              ),
+            ]),
+            li([
+              Component.text('počet obyvatel '),
+              a(
+                href:
+                    'https://csu.gov.cz/pocet-struktura-a-projekce-obyvatel?pocet=10&start=0&podskupiny=132&razeni=-datumVydani',
+                [Component.text('podle ČSÚ 2025')],
+              ),
+            ]),
+            li([
+              Component.text(
+                'klasický vzoreček: daňový příjem na osobu/rok = celkový daňový příjem (včetně odvodů daňového charakteru) děleno počtem obyvatel',
+              ),
+            ]),
+          ]),
+        ]),
+        li([
+          Component.text(
+            'průměrný příjem na jednoho ekonomicky aktivního Čecha',
+          ),
+          ul([
+            li([
+              Component.text(
+                'podíl ekonomicky aktivních obyvatel (53,5 %) ze ',
+              ),
+              a(
+                href:
+                    'https://scitani.gov.cz/ekonomicka-aktivita#skupina-1700475',
+                [Component.text('Sčítání 2021')],
+              ),
+            ]),
+          ]),
+        ]),
+      ]),
+    ]);
+  }
+}

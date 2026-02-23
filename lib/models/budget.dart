@@ -38,7 +38,8 @@ class BudgetMinistry {
       name: name ?? this.name,
       amountBillionCzk: amountBillionCzk ?? this.amountBillionCzk,
       percentage: percentage ?? this.percentage,
-      defaultContributionCzk: defaultContributionCzk ?? this.defaultContributionCzk,
+      defaultContributionCzk:
+          defaultContributionCzk ?? this.defaultContributionCzk,
       subItems: subItems ?? this.subItems,
     );
   }

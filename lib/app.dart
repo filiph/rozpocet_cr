@@ -3,6 +3,7 @@ import 'package:jaspr/jaspr.dart';
 import 'data/budget_data.dart';
 import 'components/ministry_card.dart';
 import 'models/budget.dart';
+import 'components/markdown_content.dart';
 
 class PresetLink extends StatelessComponent {
   final String label;
@@ -105,12 +106,7 @@ class AppState extends State<App> {
 
     return div(classes: 'app-container', [
       header(classes: 'app-header', [
-        h1([Component.text('Kam jdou vaše daně')]),
-        p([
-          Component.text(
-            'Zadejte vaše průměrné týdenní daně a podívejte se, jak se rozdělí do státního rozpočtu.',
-          ),
-        ]),
+        MarkdownHeader(),
 
         ul(classes: 'preset-links', [
           PresetLink(
@@ -203,6 +199,7 @@ class AppState extends State<App> {
         weeklyTaxBase: weeklyTaxes.toDouble(),
         totalBudgetBillionCzk: totalBudgetBillionCzk,
       ),
+      MarkdownFooter(),
     ]);
   }
 
@@ -242,6 +239,17 @@ class AppState extends State<App> {
         'line-height': '1.5em',
       },
     ),
+    css('.app-header ol').styles(
+      raw: {
+        'text-align': 'left',
+        'font-size': '18px',
+        'color': '#475569',
+        'margin-bottom': '32px',
+        'line-height': '1.5em',
+        'padding-left': '24px',
+      },
+    ),
+    css('.app-header ol li').styles(raw: {'margin-bottom': '8px'}),
     css('.input-group').styles(
       raw: {
         'display': 'flex',
@@ -345,6 +353,29 @@ class AppState extends State<App> {
     css('.card-list').styles(
       raw: {'display': 'flex', 'flex-direction': 'column', 'gap': '24px'},
     ),
+    css('.markdown-footer').styles(
+      raw: {
+        'margin-top': '48px',
+        'padding-top': '24px',
+        'border-top': '1px solid #E2E8F0',
+        'font-size': '14px',
+        'color': '#64748B',
+        'line-height': '1.6em',
+      },
+    ),
+    css('.markdown-footer h3').styles(
+      raw: {'font-size': '16px', 'color': '#475569', 'margin-bottom': '16px'},
+    ),
+    css(
+      '.markdown-footer ul',
+    ).styles(raw: {'padding-left': '20px', 'margin-bottom': '8px'}),
+    css('.markdown-footer li').styles(raw: {'margin-bottom': '4px'}),
+    css(
+      '.markdown-footer a',
+    ).styles(raw: {'color': '#3B82F6', 'text-decoration': 'none'}),
+    css(
+      '.markdown-footer a:hover',
+    ).styles(raw: {'text-decoration': 'underline'}),
 
     // Mobile responsive adjustments
     css(':root').styles(raw: {'--money-scale': '1'}),
