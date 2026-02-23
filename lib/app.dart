@@ -4,6 +4,35 @@ import 'data/budget_data.dart';
 import 'components/ministry_card.dart';
 import 'models/budget.dart';
 
+class PresetLink extends StatelessComponent {
+  final String label;
+  final String amountStr;
+  final ValueChanged<String> onSelected;
+
+  const PresetLink({
+    required this.label,
+    required this.amountStr,
+    required this.onSelected,
+  });
+
+  @override
+  Component build(BuildContext context) {
+    return li([
+      text('$label: '),
+      a(
+        href: '#',
+        events: {
+          'click': (e) {
+            e.preventDefault();
+            onSelected(amountStr);
+          },
+        },
+        [text('$amountStr Kč')],
+      ),
+    ]);
+  }
+}
+
 @client
 class App extends StatefulComponent {
   const App({super.key});
@@ -61,61 +90,44 @@ class AppState extends State<App> {
 
   @override
   Component build(BuildContext context) {
-    final customValue = double.tryParse(customItemValueStr.replaceAll(',', '.')) ?? 0.0;
-    BudgetMinistry? customMinistry;
+    final customValue =
+        double.tryParse(customItemValueStr.replaceAll(',', '.')) ?? 0.0;
 
-    if (customValue > 0) {
-      final percentage = (customValue / totalBudgetBillionCzk) * 100;
-      customMinistry = BudgetMinistry(
-        name: customItemName,
-        amountBillionCzk: customValue,
-        percentage: percentage,
-        defaultContributionCzk: 0,
-      );
-    }
+    final percentage = totalBudgetBillionCzk > 0
+        ? (customValue / totalBudgetBillionCzk) * 100
+        : 0.0;
+    final customMinistry = BudgetMinistry(
+      name: customItemName,
+      amountBillionCzk: customValue,
+      percentage: percentage,
+      defaultContributionCzk: 0,
+    );
 
     return div(classes: 'app-container', [
       header(classes: 'app-header', [
         h1([text('Kam jdou vaše daně')]),
-        p([text('Zadejte vaše průměrné týdenní daně a podívejte se, jak se rozdělí do státního rozpočtu.')]),
+        p([
+          text(
+            'Zadejte vaše průměrné týdenní daně a podívejte se, jak se rozdělí do státního rozpočtu.',
+          ),
+        ]),
 
         ul(classes: 'preset-links', [
-          li([
-            a(
-              href: '#',
-              events: {
-                'click': (e) {
-                  e.preventDefault();
-                  onTaxChanged('21');
-                },
-              },
-              [text('Dítě, které dostává 100 Kč týdně kapesné (platí jenom DPH): 21 Kč')],
-            ),
-          ]),
-          li([
-            a(
-              href: '#',
-              events: {
-                'click': (e) {
-                  e.preventDefault();
-                  onTaxChanged('3372');
-                },
-              },
-              [text('Průměrný občan ČR (včetně dětí a důchodců): 3.372 Kč')],
-            ),
-          ]),
-          li([
-            a(
-              href: '#',
-              events: {
-                'click': (e) {
-                  e.preventDefault();
-                  onTaxChanged('6306');
-                },
-              },
-              [text('Průměrný výdělečně činný občan ČR: 6.306 Kč')],
-            ),
-          ]),
+          PresetLink(
+            label: 'Dítě, které dostává 100 Kč týdně kapesné (platí jenom DPH)',
+            amountStr: '21',
+            onSelected: onTaxChanged,
+          ),
+          PresetLink(
+            label: 'Průměrný občan ČR (včetně dětí a důchodců)',
+            amountStr: '3372',
+            onSelected: onTaxChanged,
+          ),
+          PresetLink(
+            label: 'Průměrný výdělečně činný občan ČR',
+            amountStr: '6306',
+            onSelected: onTaxChanged,
+          ),
         ]),
 
         div(classes: 'input-group', [
@@ -130,11 +142,16 @@ class AppState extends State<App> {
             span(classes: 'currency-label', [text(' Kč')]),
           ]),
         ]),
-        if (showTaxInputError) div(classes: 'error-message', [text('Zadejte prosím platné celé číslo.')]),
+        if (showTaxInputError)
+          div(classes: 'error-message', [
+            text('Zadejte prosím platné celé číslo.'),
+          ]),
       ]),
       main_(classes: 'card-list', [
-        ...ministries.map((m) => MinistryCard(ministry: m, weeklyTaxBase: weeklyTaxes.toDouble())),
-        if (customMinistry != null) MinistryCard(ministry: customMinistry, weeklyTaxBase: weeklyTaxes.toDouble()),
+        ...ministries.map(
+          (m) =>
+              MinistryCard(ministry: m, weeklyTaxBase: weeklyTaxes.toDouble()),
+        ),
       ]),
 
       // Custom item builder
@@ -161,6 +178,12 @@ class AppState extends State<App> {
           ),
         ]),
       ]),
+
+      // Render custom item card below builder
+      MinistryCard(
+        ministry: customMinistry,
+        weeklyTaxBase: weeklyTaxes.toDouble(),
+      ),
     ]);
   }
 
@@ -176,11 +199,7 @@ class AppState extends State<App> {
       },
     ),
     css('.app-container').styles(
-      raw: {
-        'max-width': '800px',
-        'margin': '0 auto',
-        'padding': '24px',
-      },
+      raw: {'max-width': '800px', 'margin': '0 auto', 'padding': '24px'},
     ),
     css('.app-header').styles(
       raw: {
@@ -215,11 +234,7 @@ class AppState extends State<App> {
       },
     ),
     css('.input-group label').styles(
-      raw: {
-        'font-size': '16px',
-        'font-weight': '600',
-        'color': '#334155',
-      },
+      raw: {'font-size': '16px', 'font-weight': '600', 'color': '#334155'},
     ),
     css('.input-group input').styles(
       raw: {
@@ -236,11 +251,7 @@ class AppState extends State<App> {
         'outline': 'none',
       },
     ),
-    css('.input-group input:focus').styles(
-      raw: {
-        'border-color': '#3B82F6',
-      },
-    ),
+    css('.input-group input:focus').styles(raw: {'border-color': '#3B82F6'}),
     css('.input-row').styles(
       raw: {
         'display': 'flex',
@@ -276,12 +287,9 @@ class AppState extends State<App> {
         'transition': 'color 0.2s',
       },
     ),
-    css('.preset-links li a:hover').styles(
-      raw: {
-        'color': '#2563EB',
-        'text-decoration': 'underline',
-      },
-    ),
+    css(
+      '.preset-links li a:hover',
+    ).styles(raw: {'color': '#2563EB', 'text-decoration': 'underline'}),
     css('.error-message').styles(
       raw: {
         'color': '#EF4444',
@@ -311,28 +319,19 @@ class AppState extends State<App> {
         'color': '#0F172A',
       },
     ),
-    css('.custom-item-builder .input-group').styles(
-      raw: {
-        'align-items': 'flex-start',
-        'gap': '8px',
-      },
-    ),
+    css(
+      '.custom-item-builder .input-group',
+    ).styles(raw: {'align-items': 'flex-start', 'gap': '8px'}),
     css('.custom-item-builder .input-group input').styles(
-      raw: {
-        'width': '100%',
-        'max-width': '400px',
-        'text-align': 'left',
-      },
+      raw: {'width': '100%', 'max-width': '400px', 'text-align': 'left'},
     ),
     css('.card-list').styles(
-      raw: {
-        'display': 'flex',
-        'flex-direction': 'column',
-        'gap': '24px',
-      },
+      raw: {'display': 'flex', 'flex-direction': 'column', 'gap': '24px'},
     ),
 
     // Import Inter font
-    css.import('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'),
+    css.import(
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+    ),
   ];
 }
