@@ -41,7 +41,7 @@ class MoneyDisplay extends StatelessComponent {
       ]);
     }
 
-    final list = getDenominationList(amountCzk.floor());
+    final list = getDenominationList(amountCzk.round());
 
     return div(
       classes: 'money-display ${compact ? 'compact' : ''}',

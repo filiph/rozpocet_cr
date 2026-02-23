@@ -7,13 +7,18 @@ import 'money_display.dart';
 class MinistryCard extends StatelessComponent {
   final BudgetMinistry ministry;
   final double weeklyTaxBase; // e.g. 3372
+  final double totalBudgetBillionCzk;
 
-  const MinistryCard({required this.ministry, required this.weeklyTaxBase});
+  const MinistryCard({
+    required this.ministry,
+    required this.weeklyTaxBase,
+    required this.totalBudgetBillionCzk,
+  });
 
   @override
   Component build(BuildContext context) {
-    // Keep exact double for display
-    final userContribution = (weeklyTaxBase * (ministry.percentage / 100));
+    final userContribution =
+        (weeklyTaxBase * (ministry.amountBillionCzk / totalBudgetBillionCzk));
 
     return div(classes: 'ministry-card', [
       div(classes: 'ministry-header', [
@@ -49,7 +54,9 @@ class MinistryCard extends StatelessComponent {
       if (ministry.subItems.isNotEmpty)
         div(classes: 'subitems', [
           ...ministry.subItems.map((sub) {
-            final subContribution = (weeklyTaxBase * (sub.percentage / 100));
+            final subContribution =
+                (weeklyTaxBase *
+                (sub.amountBillionCzk / totalBudgetBillionCzk));
             return div(classes: 'subitem-row', [
               div(classes: 'subitem-info', [
                 div(classes: 'subitem-name', [Component.text(sub.name)]),

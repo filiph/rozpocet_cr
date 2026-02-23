@@ -23,6 +23,13 @@ void main() {
       expect(formatAmountCzk(0.118), '0,12');
     });
 
+    test('formats tiny amounts with dynamic decimal places', () {
+      expect(formatAmountCzk(0.0073), '0,0073');
+      expect(formatAmountCzk(0.00011), '0,00011');
+      expect(formatAmountCzk(0.000113), '0,00011');
+      expect(formatAmountCzk(0.000118), '0,00012');
+    });
+
     test('formats 0', () {
       expect(formatAmountCzk(0), '0');
     });

@@ -138,5 +138,10 @@ List<BudgetMinistry> loadBudgetData() {
     ministries.add(currentMinistry);
   }
 
+  for (var m in ministries) {
+    m.subItems.sort((a, b) => b.amountBillionCzk.compareTo(a.amountBillionCzk));
+  }
+  ministries.sort((a, b) => b.amountBillionCzk.compareTo(a.amountBillionCzk));
+
   return ministries;
 }

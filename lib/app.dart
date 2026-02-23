@@ -152,8 +152,11 @@ class AppState extends State<App> {
       ]),
       main_(classes: 'card-list', [
         ...ministries.map(
-          (m) =>
-              MinistryCard(ministry: m, weeklyTaxBase: weeklyTaxes.toDouble()),
+          (m) => MinistryCard(
+            ministry: m,
+            weeklyTaxBase: weeklyTaxes.toDouble(),
+            totalBudgetBillionCzk: totalBudgetBillionCzk,
+          ),
         ),
       ]),
 
@@ -198,6 +201,7 @@ class AppState extends State<App> {
       MinistryCard(
         ministry: customMinistry,
         weeklyTaxBase: weeklyTaxes.toDouble(),
+        totalBudgetBillionCzk: totalBudgetBillionCzk,
       ),
     ]);
   }
