@@ -1,9 +1,10 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'data/budget_data.dart';
-import 'components/ministry_card.dart';
-import 'models/budget.dart';
+
 import 'components/markdown_content.dart';
+import 'components/ministry_card.dart';
+import 'data/budget_data.dart';
+import 'models/budget.dart';
 
 class PresetLink extends StatelessComponent {
   final String label;
@@ -110,7 +111,8 @@ class AppState extends State<App> {
 
         ul(classes: 'preset-links', [
           PresetLink(
-            label: 'Dítě, které dostává 100 Kč týdně kapesné (platí jenom DPH)',
+            label:
+                'Dítě, které dostává 100 Kč týdně kapesné (státu dá jenom DPH)',
             amountStr: '21',
             onSelected: onTaxChanged,
           ),
@@ -127,9 +129,7 @@ class AppState extends State<App> {
         ]),
 
         div(classes: 'input-group', [
-          label(htmlFor: 'tax-input', [
-            Component.text('Týdenní daň z příjmu: '),
-          ]),
+          label(htmlFor: 'tax-input', [Component.text('Dáváte státu týdně: ')]),
           div(classes: 'input-row', [
             input(
               id: 'tax-input',
@@ -208,6 +208,7 @@ class AppState extends State<App> {
     css('body').styles(
       raw: {
         'margin': '0',
+        'margin-bottom': '10em',
         'padding': '0',
         'font-family': 'Inter, system-ui, sans-serif',
         'background-color': '#F8FAFC',
@@ -223,7 +224,7 @@ class AppState extends State<App> {
     css('.app-header h1').styles(
       raw: {
         'text-align': 'left',
-        'font-size': '48px',
+        'font-size': '2.5em',
         'font-weight': '800',
         'margin': '0 0 16px 0',
         'color': '#1E293B',
@@ -233,19 +234,16 @@ class AppState extends State<App> {
     css('.app-header p').styles(
       raw: {
         'text-align': 'left',
-        'font-size': '18px',
-        'color': '#475569',
         'margin-bottom': '32px',
         'line-height': '1.5em',
       },
     ),
+    css('.highlight').styles(raw: {'background-color': 'yellow'}),
+    css('.signature').styles(raw: {'text-align': 'right'}),
     css('.app-header ol').styles(
       raw: {
         'text-align': 'left',
-        'font-size': '18px',
-        'color': '#475569',
         'margin-bottom': '32px',
-        'line-height': '1.5em',
         'padding-left': '24px',
       },
     ),
@@ -307,7 +305,6 @@ class AppState extends State<App> {
       raw: {
         'color': '#3B82F6',
         'text-decoration': 'none',
-        'font-size': '15px',
         'font-weight': '500',
         'transition': 'color 0.2s',
       },
@@ -316,12 +313,7 @@ class AppState extends State<App> {
       '.preset-links li a:hover',
     ).styles(raw: {'color': '#2563EB', 'text-decoration': 'underline'}),
     css('.error-message').styles(
-      raw: {
-        'color': '#EF4444',
-        'font-size': '14px',
-        'font-weight': '600',
-        'margin-top': '8px',
-      },
+      raw: {'color': '#EF4444', 'font-weight': '600', 'margin-top': '8px'},
     ),
     css('.custom-item-builder').styles(
       raw: {
@@ -358,14 +350,13 @@ class AppState extends State<App> {
         'margin-top': '48px',
         'padding-top': '24px',
         'border-top': '1px solid #E2E8F0',
-        'font-size': '14px',
         'color': '#64748B',
         'line-height': '1.6em',
       },
     ),
-    css('.markdown-footer h3').styles(
-      raw: {'font-size': '16px', 'color': '#475569', 'margin-bottom': '16px'},
-    ),
+    css(
+      '.markdown-footer h3',
+    ).styles(raw: {'color': '#475569', 'margin-bottom': '16px'}),
     css(
       '.markdown-footer ul',
     ).styles(raw: {'padding-left': '20px', 'margin-bottom': '8px'}),

@@ -1,5 +1,5 @@
-import 'package:jaspr/jaspr.dart';
 import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
 
 class MarkdownHeader extends StatelessComponent {
   const MarkdownHeader({super.key});
@@ -9,31 +9,37 @@ class MarkdownHeader extends StatelessComponent {
     return div(classes: 'markdown-header', [
       h1([Component.text('Státní rozpočet z peněženky')]),
       p([
+        span(classes: 'highlight', [
+          Component.text('Málokdo z nás nosí po kapsách miliardy,'),
+        ]),
         Component.text(
-          'Málokdo z nás nosí po kapsách miliardy, a tak je skoro nemožné si představit, co znamenají jednotlivé položky státního rozpočtu.',
+          ' a tak je skoro nemožné si představit, co znamenají jednotlivé položky státního rozpočtu. '
+          'Je 13½ miliard Kč na hasiče hodně, nebo málo? '
+          'Naštěstí na to existuje jednoduchý trik:',
         ),
       ]),
-      p([Component.text('Naštěstí na to existuje jednoduchý trik:')]),
       ol([
         li([
           Component.text(
-            'Zjistit, kolik průměrný Čech platí do státní pokladny každý týden (tzv. "daňový příjem na osobu/rok").',
+            'Zjistit, kolik průměrný Čech platí do státní pokladny každý týden ("daňový příjem na osobu/rok").',
           ),
         ]),
         li([
           Component.text(
-            'Tuhle částku rozdělit tak, jak ji dělí státní rozpočet.',
+            'Tuhle částku rozdělit přesně tak, jak ji dělí státní rozpočet.',
           ),
         ]),
       ]),
       p([
         Component.text(
-          'Tím se člověk dostane na obnosy, se kterými se aspoň jednou za čas setká. Místo miliard jsme na desetikorunách až tisícikorunách. Takové obnosy máme občas i v peněžence, a dokážeme si představit, co by se za ně dalo koupit.',
+          'Tím se člověk dostane na obnosy, se kterými se aspoň jednou za čas setká. '
+          'Místo miliard jsme na desetikorunách až tisícikorunách. '
+          'Zaplatit 20 Kč týdně za to, že někdo přijede vysekat moji rodinu, kdyby u nás v bytě nedejbože hořelo: to už si dokážu srovnat.',
         ),
       ]),
       p([
         Component.text(
-          'Jestli chcete, aby obnosy blíže odpovídaly tomu, co zaplatíte konkrétně vy na daních, stačí změnit políčko níže.',
+          'Jestli chcete, aby obnosy víc odpovídaly tomu, co zaplatíte konkrétně vy na daních, stačí změnit políčko níže. Tady jsou příklady:',
         ),
       ]),
     ]);
@@ -46,6 +52,7 @@ class MarkdownFooter extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return div(classes: 'markdown-footer', [
+      p(classes: 'signature', [Component.text('— Filip Hráček, únor 2026')]),
       h3([Component.text('Zdroje:')]),
       ul([
         li([
@@ -104,6 +111,23 @@ class MarkdownFooter extends StatelessComponent {
                 [Component.text('Sčítání 2021')],
               ),
             ]),
+          ]),
+        ]),
+      ]),
+      h3([Component.text('Poděkování:')]),
+      ul([
+        li([
+          a(href: 'https://www.jan-martinek.com/cs/', [
+            Component.text('Janu Martínkovi'),
+          ]),
+          Component.text(
+            ' za původní nápad ukazovat rozpočet na penězích z peněženky',
+          ),
+        ]),
+        li([
+          Component.text('Petrovi "Pixymu" Staníčkovi za podobný projekt, '),
+          a(href: 'https://pixy.cz/rozpocet/', [
+            Component.text('Státní rozpočet jako tisícikoruna'),
           ]),
         ]),
       ]),
