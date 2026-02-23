@@ -3,6 +3,7 @@ import 'package:jaspr/jaspr.dart';
 
 import 'components/markdown_content.dart';
 import 'components/ministry_card.dart';
+import 'components/ministry_comparison_table.dart';
 import 'data/budget_data.dart';
 import 'models/budget.dart';
 
@@ -155,6 +156,8 @@ class AppState extends State<App> {
           ),
         ),
       ]),
+
+      MinistryComparisonTable(ministries: ministries),
 
       // Custom item builder
       div(classes: 'custom-item-builder card', [

@@ -1,6 +1,4 @@
-    # rozpocet_cr
-
-A new Jaspr project
+# rozpocet_cr
 
 ## Running the project
 
@@ -13,3 +11,12 @@ The development server will be available on `http://localhost:8080`.
 Build your project using `jaspr build`.
 
 The output will be located inside the `build/jaspr/` directory.
+
+## Deploy
+
+```shell
+rm -fr build/
+jaspr build
+rm -fr ~/dev/fajfka.cz/clanky/rozpocet/*
+cp -R build/jaspr/* ~/dev/fajfka.cz/clanky/rozpocet/
+```
