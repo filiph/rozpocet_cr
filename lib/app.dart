@@ -18,7 +18,7 @@ class PresetLink extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return li([
-      text('$label: '),
+      Component.text('$label: '),
       a(
         href: '#',
         events: {
@@ -27,7 +27,7 @@ class PresetLink extends StatelessComponent {
             onSelected(amountStr);
           },
         },
-        [text('$amountStr Kč')],
+        [Component.text('$amountStr Kč')],
       ),
     ]);
   }
@@ -105,9 +105,9 @@ class AppState extends State<App> {
 
     return div(classes: 'app-container', [
       header(classes: 'app-header', [
-        h1([text('Kam jdou vaše daně')]),
+        h1([Component.text('Kam jdou vaše daně')]),
         p([
-          text(
+          Component.text(
             'Zadejte vaše průměrné týdenní daně a podívejte se, jak se rozdělí do státního rozpočtu.',
           ),
         ]),
@@ -131,7 +131,9 @@ class AppState extends State<App> {
         ]),
 
         div(classes: 'input-group', [
-          label(htmlFor: 'tax-input', [text('Týdenní daň z příjmu: ')]),
+          label(htmlFor: 'tax-input', [
+            Component.text('Týdenní daň z příjmu: '),
+          ]),
           div(classes: 'input-row', [
             input(
               id: 'tax-input',
@@ -139,12 +141,12 @@ class AppState extends State<App> {
               value: inputText,
               onChange: (value) => onTaxChanged(value.toString()),
             ),
-            span(classes: 'currency-label', [text(' Kč')]),
+            span(classes: 'currency-label', [Component.text(' Kč')]),
           ]),
         ]),
         if (showTaxInputError)
           div(classes: 'error-message', [
-            text('Zadejte prosím platné celé číslo.'),
+            Component.text('Zadejte prosím platné celé číslo.'),
           ]),
       ]),
       main_(classes: 'card-list', [
@@ -156,9 +158,9 @@ class AppState extends State<App> {
 
       // Custom item builder
       div(classes: 'custom-item-builder card', [
-        h3([text('Vytvořit vlastní položku')]),
+        h3([Component.text('Vytvořit vlastní položku')]),
         div(classes: 'input-group', [
-          label(htmlFor: 'custom-name', [text('Název: ')]),
+          label(htmlFor: 'custom-name', [Component.text('Název: ')]),
           input(
             id: 'custom-name',
             type: InputType.text,
@@ -168,7 +170,9 @@ class AppState extends State<App> {
           ),
         ]),
         div(classes: 'input-group', [
-          label(htmlFor: 'custom-value', [text('Částka (mld. Kč): ')]),
+          label(htmlFor: 'custom-value', [
+            Component.text('Částka (mld. Kč): '),
+          ]),
           input(
             id: 'custom-value',
             type: InputType.number,

@@ -8,10 +8,7 @@ class MinistryCard extends StatelessComponent {
   final BudgetMinistry ministry;
   final double weeklyTaxBase; // e.g. 3372
 
-  const MinistryCard({
-    required this.ministry,
-    required this.weeklyTaxBase,
-  });
+  const MinistryCard({required this.ministry, required this.weeklyTaxBase});
 
   @override
   Component build(BuildContext context) {
@@ -20,23 +17,31 @@ class MinistryCard extends StatelessComponent {
 
     return div(classes: 'ministry-card', [
       div(classes: 'ministry-header', [
-        h2([text(ministry.name)]),
+        h2([Component.text(ministry.name)]),
         div(classes: 'ministry-stats', [
-          span(classes: 'amount', [text('${formatAmountCzk(userContribution)} Kč / týden')]),
-          span(classes: 'total', [text('${formatAmountCzk(ministry.amountBillionCzk)} mld. Kč ročně')]),
+          span(classes: 'amount', [
+            Component.text('${formatAmountCzk(userContribution)} Kč / týden'),
+          ]),
+          span(classes: 'total', [
+            Component.text(
+              '${formatAmountCzk(ministry.amountBillionCzk)} mld. Kč ročně',
+            ),
+          ]),
         ]),
       ]),
 
       div(classes: 'progress-bar-container', [
         div(
           classes: 'progress-bar-fill',
-          styles: Styles(raw: {'width': '${ministry.percentage.toStringAsFixed(2)}%'}),
+          styles: Styles(
+            raw: {'width': '${ministry.percentage.toStringAsFixed(2)}%'},
+          ),
           [],
         ),
       ]),
 
       div(classes: 'percentage-label', [
-        text('${formatAmountCzk(ministry.percentage)} % z rozpočtu'),
+        Component.text('${formatAmountCzk(ministry.percentage)} % z rozpočtu'),
       ]),
 
       MoneyDisplay(amountCzk: userContribution),
@@ -47,8 +52,10 @@ class MinistryCard extends StatelessComponent {
             final subContribution = (weeklyTaxBase * (sub.percentage / 100));
             return div(classes: 'subitem-row', [
               div(classes: 'subitem-info', [
-                div(classes: 'subitem-name', [text(sub.name)]),
-                div(classes: 'subitem-amount', [text('${formatAmountCzk(subContribution)} Kč')]),
+                div(classes: 'subitem-name', [Component.text(sub.name)]),
+                div(classes: 'subitem-amount', [
+                  Component.text('${formatAmountCzk(subContribution)} Kč'),
+                ]),
               ]),
               MoneyDisplay(amountCzk: subContribution, compact: true),
             ]);
@@ -95,18 +102,10 @@ class MinistryCard extends StatelessComponent {
       },
     ),
     css('.ministry-stats .amount').styles(
-      raw: {
-        'font-size': '20px',
-        'font-weight': '700',
-        'color': '#0F172A',
-      },
+      raw: {'font-size': '20px', 'font-weight': '700', 'color': '#0F172A'},
     ),
     css('.ministry-stats .total').styles(
-      raw: {
-        'font-size': '14px',
-        'color': '#64748B',
-        'margin-top': '4px',
-      },
+      raw: {'font-size': '14px', 'color': '#64748B', 'margin-top': '4px'},
     ),
     css('.progress-bar-container').styles(
       raw: {
@@ -141,11 +140,7 @@ class MinistryCard extends StatelessComponent {
         'border-top': '1px solid #F1F5F9',
       },
     ),
-    css('.subitem-row').styles(
-      raw: {
-        'padding': '8px 0',
-      },
-    ),
+    css('.subitem-row').styles(raw: {'padding': '8px 0'}),
     css('.subitem-info').styles(
       raw: {
         'display': 'flex',
@@ -155,18 +150,10 @@ class MinistryCard extends StatelessComponent {
       },
     ),
     css('.subitem-name').styles(
-      raw: {
-        'font-size': '14px',
-        'color': '#334155',
-        'font-weight': '500',
-      },
+      raw: {'font-size': '14px', 'color': '#334155', 'font-weight': '500'},
     ),
     css('.subitem-amount').styles(
-      raw: {
-        'font-size': '14px',
-        'font-weight': '600',
-        'color': '#475569',
-      },
+      raw: {'font-size': '14px', 'font-weight': '600', 'color': '#475569'},
     ),
   ];
 }
