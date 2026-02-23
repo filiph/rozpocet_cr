@@ -18,5 +18,3 @@ dev_dependencies:
 jaspr:
   mode: static
 
-flutter:
-  uses-material-design: true
