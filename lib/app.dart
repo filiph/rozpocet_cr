@@ -217,14 +217,11 @@ class AppState extends State<App> {
       raw: {'max-width': '800px', 'margin': '0 auto', 'padding': '24px'},
     ),
     css('.app-header').styles(
-      raw: {
-        'text-align': 'center',
-        'margin-bottom': '48px',
-        'padding': '32px 0',
-      },
+      raw: {'text-align': 'left', 'margin-bottom': '48px', 'padding': '32px 0'},
     ),
     css('.app-header h1').styles(
       raw: {
+        'text-align': 'left',
         'font-size': '48px',
         'font-weight': '800',
         'margin': '0 0 16px 0',
@@ -234,6 +231,7 @@ class AppState extends State<App> {
     ),
     css('.app-header p').styles(
       raw: {
+        'text-align': 'left',
         'font-size': '18px',
         'color': '#475569',
         'margin-bottom': '32px',
@@ -244,7 +242,7 @@ class AppState extends State<App> {
       raw: {
         'display': 'flex',
         'flex-direction': 'column',
-        'align-items': 'center',
+        'align-items': 'flex-start',
         'gap': '12px',
       },
     ),
@@ -260,7 +258,7 @@ class AppState extends State<App> {
         'width': '100%',
         'max-width': '180px',
         'box-sizing': 'border-box',
-        'text-align': 'center',
+        'text-align': 'left',
         'font-weight': '700',
         'color': '#0F172A',
         'box-shadow': '0 4px 6px rgba(0,0,0,0.04)',
@@ -287,15 +285,12 @@ class AppState extends State<App> {
     ),
     css('.preset-links').styles(
       raw: {
-        'list-style': 'none',
-        'padding': '0',
+        'text-align': 'left',
+        'padding-left': '40px',
         'margin': '0 0 32px 0',
-        'display': 'flex',
-        'flex-direction': 'column',
-        'gap': '8px',
-        'align-items': 'center',
       },
     ),
+    css('.preset-links li').styles(raw: {'margin-bottom': '8px'}),
     css('.preset-links li a').styles(
       raw: {
         'color': '#3B82F6',
