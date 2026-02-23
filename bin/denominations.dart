@@ -2,10 +2,10 @@ import 'dart:math';
 
 void main() {
   // --- CONFIGURATION ---
-  
+
   // List of amounts to process
   final List<int> amounts = [
-    1351, 971,// 105, 79, 63, 10, 14, 16, 5,
+    1351, 971, // 105, 79, 63, 10, 14, 16, 5,
     445, //335, 86,
     191, //160, 23,
     162, //87, 23, 27, 13,
@@ -31,7 +31,17 @@ void main() {
 
   // Available denominations (CZK example)
   final List<int> denominations = [
-    1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000,
   ];
 
   // --- ALGORITHM ---
@@ -41,7 +51,7 @@ void main() {
 
   // 1. Store the maximum count needed for each denomination across all amounts (Reusable)
   final Map<int, int> globalMaxRequirements = {};
-  
+
   // 2. Store the total count needed if showing all amounts at once (Cumulative)
   final Map<int, int> globalTotalRequirements = {};
 
@@ -50,12 +60,12 @@ void main() {
   for (var amount in amounts) {
     int remaining = amount;
     List<int> breakdownList = [];
-    
+
     // Greedy decomposition
     for (var denom in denominations) {
       if (remaining >= denom) {
         int count = remaining ~/ denom; // Integer division
-        remaining %= denom;             // Remainder
+        remaining %= denom; // Remainder
 
         // Add to list for display
         for (int i = 0; i < count; i++) {

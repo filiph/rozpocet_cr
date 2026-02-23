@@ -1,4 +1,7 @@
-final List<int> defaultDenominations = [2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+final List<int> defaultDenominations = [
+  // Avoiding 2000 CZK because it's uncommon.
+  1000, 500, 200, 100, 50, 20, 10, 5, 2, 1,
+];
 
 /// Takes an [amount] of CZK and returns a map of denomination to count.
 /// Uses a greedy algorithm to give the fewest number of coins/notes.
