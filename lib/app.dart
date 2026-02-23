@@ -1,0 +1,338 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+import 'data/budget_data.dart';
+import 'components/ministry_card.dart';
+import 'models/budget.dart';
+
+@client
+class App extends StatefulComponent {
+  const App({super.key});
+
+  @override
+  State<App> createState() => AppState();
+}
+
+class AppState extends State<App> {
+  int weeklyTaxes = 3372;
+  late List<BudgetMinistry> ministries;
+
+  // Controller to handle direct input string before parsing
+  String inputText = "3372";
+  bool showTaxInputError = false;
+
+  // Custom Item Tracker State
+  String customItemName = "Vlastní položka";
+  String customItemValueStr = "0";
+
+  double get totalBudgetBillionCzk {
+    return ministries.fold(0.0, (sum, min) => sum + min.amountBillionCzk);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    ministries = loadBudgetData();
+  }
+
+  void onTaxChanged(String value) {
+    setState(() {
+      inputText = value;
+      final parsed = int.tryParse(value);
+      if (parsed == null || parsed < 0) {
+        showTaxInputError = true;
+      } else {
+        showTaxInputError = false;
+        weeklyTaxes = parsed;
+      }
+    });
+  }
+
+  void onCustomItemNameChanged(String value) {
+    setState(() {
+      customItemName = value.trim().isEmpty ? "Vlastní položka" : value.trim();
+    });
+  }
+
+  void onCustomItemValueChanged(String value) {
+    setState(() {
+      customItemValueStr = value;
+    });
+  }
+
+  @override
+  Component build(BuildContext context) {
+    final customValue = double.tryParse(customItemValueStr.replaceAll(',', '.')) ?? 0.0;
+    BudgetMinistry? customMinistry;
+
+    if (customValue > 0) {
+      final percentage = (customValue / totalBudgetBillionCzk) * 100;
+      customMinistry = BudgetMinistry(
+        name: customItemName,
+        amountBillionCzk: customValue,
+        percentage: percentage,
+        defaultContributionCzk: 0,
+      );
+    }
+
+    return div(classes: 'app-container', [
+      header(classes: 'app-header', [
+        h1([text('Kam jdou vaše daně')]),
+        p([text('Zadejte vaše průměrné týdenní daně a podívejte se, jak se rozdělí do státního rozpočtu.')]),
+
+        ul(classes: 'preset-links', [
+          li([
+            a(
+              href: '#',
+              events: {
+                'click': (e) {
+                  e.preventDefault();
+                  onTaxChanged('21');
+                },
+              },
+              [text('Dítě, které dostává 100 Kč týdně kapesné (platí jenom DPH): 21 Kč')],
+            ),
+          ]),
+          li([
+            a(
+              href: '#',
+              events: {
+                'click': (e) {
+                  e.preventDefault();
+                  onTaxChanged('3372');
+                },
+              },
+              [text('Průměrný občan ČR (včetně dětí a důchodců): 3.372 Kč')],
+            ),
+          ]),
+          li([
+            a(
+              href: '#',
+              events: {
+                'click': (e) {
+                  e.preventDefault();
+                  onTaxChanged('6306');
+                },
+              },
+              [text('Průměrný výdělečně činný občan ČR: 6.306 Kč')],
+            ),
+          ]),
+        ]),
+
+        div(classes: 'input-group', [
+          label(htmlFor: 'tax-input', [text('Týdenní daň z příjmu: ')]),
+          div(classes: 'input-row', [
+            input(
+              id: 'tax-input',
+              type: InputType.number,
+              value: inputText,
+              onChange: (value) => onTaxChanged(value.toString()),
+            ),
+            span(classes: 'currency-label', [text(' Kč')]),
+          ]),
+        ]),
+        if (showTaxInputError) div(classes: 'error-message', [text('Zadejte prosím platné celé číslo.')]),
+      ]),
+      main_(classes: 'card-list', [
+        ...ministries.map((m) => MinistryCard(ministry: m, weeklyTaxBase: weeklyTaxes.toDouble())),
+        if (customMinistry != null) MinistryCard(ministry: customMinistry, weeklyTaxBase: weeklyTaxes.toDouble()),
+      ]),
+
+      // Custom item builder
+      div(classes: 'custom-item-builder card', [
+        h3([text('Vytvořit vlastní položku')]),
+        div(classes: 'input-group', [
+          label(htmlFor: 'custom-name', [text('Název: ')]),
+          input(
+            id: 'custom-name',
+            type: InputType.text,
+            value: customItemName == "Vlastní položka" ? "" : customItemName,
+            onChange: (val) => onCustomItemNameChanged(val.toString()),
+            attributes: {'placeholder': 'Vlastní položka'},
+          ),
+        ]),
+        div(classes: 'input-group', [
+          label(htmlFor: 'custom-value', [text('Částka (mld. Kč): ')]),
+          input(
+            id: 'custom-value',
+            type: InputType.number,
+            value: customItemValueStr == "0" ? "" : customItemValueStr,
+            onChange: (val) => onCustomItemValueChanged(val.toString()),
+            attributes: {'step': '0.01'},
+          ),
+        ]),
+      ]),
+    ]);
+  }
+
+  @css
+  static List<StyleRule> get styles => [
+    css('body').styles(
+      raw: {
+        'margin': '0',
+        'padding': '0',
+        'font-family': 'Inter, system-ui, sans-serif',
+        'background-color': '#F8FAFC',
+        'color': '#0F172A',
+      },
+    ),
+    css('.app-container').styles(
+      raw: {
+        'max-width': '800px',
+        'margin': '0 auto',
+        'padding': '24px',
+      },
+    ),
+    css('.app-header').styles(
+      raw: {
+        'text-align': 'center',
+        'margin-bottom': '48px',
+        'padding': '32px 0',
+      },
+    ),
+    css('.app-header h1').styles(
+      raw: {
+        'font-size': '48px',
+        'font-weight': '800',
+        'margin': '0 0 16px 0',
+        'color': '#1E293B',
+        'letter-spacing': '-1px',
+      },
+    ),
+    css('.app-header p').styles(
+      raw: {
+        'font-size': '18px',
+        'color': '#475569',
+        'margin-bottom': '32px',
+        'line-height': '1.5em',
+      },
+    ),
+    css('.input-group').styles(
+      raw: {
+        'display': 'flex',
+        'flex-direction': 'column',
+        'align-items': 'center',
+        'gap': '12px',
+      },
+    ),
+    css('.input-group label').styles(
+      raw: {
+        'font-size': '16px',
+        'font-weight': '600',
+        'color': '#334155',
+      },
+    ),
+    css('.input-group input').styles(
+      raw: {
+        'font-size': '24px',
+        'padding': '12px 24px',
+        'border-radius': '12px',
+        'border': '2px solid #CBD5E1',
+        'width': '200px',
+        'text-align': 'center',
+        'font-weight': '700',
+        'color': '#0F172A',
+        'box-shadow': '0 4px 6px rgba(0,0,0,0.04)',
+        'transition': 'border-color 0.2s ease-in-out',
+        'outline': 'none',
+      },
+    ),
+    css('.input-group input:focus').styles(
+      raw: {
+        'border-color': '#3B82F6',
+      },
+    ),
+    css('.input-row').styles(
+      raw: {
+        'display': 'flex',
+        'flex-direction': 'row',
+        'align-items': 'center',
+      },
+    ),
+    css('.currency-label').styles(
+      raw: {
+        'font-size': '24px',
+        'font-weight': '700',
+        'color': '#0F172A',
+        'margin-left': '12px',
+      },
+    ),
+    css('.preset-links').styles(
+      raw: {
+        'list-style': 'none',
+        'padding': '0',
+        'margin': '0 0 32px 0',
+        'display': 'flex',
+        'flex-direction': 'column',
+        'gap': '8px',
+        'align-items': 'center',
+      },
+    ),
+    css('.preset-links li a').styles(
+      raw: {
+        'color': '#3B82F6',
+        'text-decoration': 'none',
+        'font-size': '15px',
+        'font-weight': '500',
+        'transition': 'color 0.2s',
+      },
+    ),
+    css('.preset-links li a:hover').styles(
+      raw: {
+        'color': '#2563EB',
+        'text-decoration': 'underline',
+      },
+    ),
+    css('.error-message').styles(
+      raw: {
+        'color': '#EF4444',
+        'font-size': '14px',
+        'font-weight': '600',
+        'margin-top': '8px',
+      },
+    ),
+    css('.custom-item-builder').styles(
+      raw: {
+        'background-color': '#ffffff',
+        'border-radius': '16px',
+        'padding': '32px',
+        'margin-top': '48px',
+        'box-shadow': '0 8px 24px rgba(0,0,0,0.06)',
+        'border': '1px solid #F0F0F0',
+        'display': 'flex',
+        'flex-direction': 'column',
+        'gap': '16px',
+      },
+    ),
+    css('.custom-item-builder h3').styles(
+      raw: {
+        'margin': '0 0 8px 0',
+        'font-size': '22px',
+        'font-weight': '700',
+        'color': '#0F172A',
+      },
+    ),
+    css('.custom-item-builder .input-group').styles(
+      raw: {
+        'align-items': 'flex-start',
+        'gap': '8px',
+      },
+    ),
+    css('.custom-item-builder .input-group input').styles(
+      raw: {
+        'width': '100%',
+        'max-width': '400px',
+        'text-align': 'left',
+      },
+    ),
+    css('.card-list').styles(
+      raw: {
+        'display': 'flex',
+        'flex-direction': 'column',
+        'gap': '24px',
+      },
+    ),
+
+    // Import Inter font
+    css.import('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'),
+  ];
+}

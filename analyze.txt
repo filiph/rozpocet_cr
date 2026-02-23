@@ -1,0 +1,54 @@
+Analyzing rozpocet_cr...
+
+warning - build/jaspr/packages/flutter/analysis_options.yaml:1:10 - The URI '../analysis_options.yaml' included in '/Users/filiph/dev/rozpocet_cr/build/jaspr/packages/flutter/analysis_options.yaml' can't be found when analyzing '/Users/filiph/dev/rozpocet_cr/build/jaspr'. - include_file_not_found
+warning - lib/utils/format.dart:9:9 - The value of the local variable 'wholePart' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - lib/utils/format.dart:9:9 - The value of the local variable 'wholePart' isn't used. Try removing the variable or using it. - unused_local_variable
+   info - bin/denominations.dart:48:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:48:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:76:5 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:76:5 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:85:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:85:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:90:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:90:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:94:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - bin/denominations.dart:94:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib/app.dart:79:13 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:79:13 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:80:12 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:80:12 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:92:16 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:92:16 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:104:16 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:104:16 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:116:16 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:116:16 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:122:40 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:122:40 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:129:44 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:129:44 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:131:63 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:131:63 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:140:13 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:140:13 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:142:42 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:142:42 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:152:43 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/app.dart:152:43 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:23:13 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:23:13 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:25:36 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:25:36 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:26:35 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:26:35 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:31:9 - Sort children last in html components. - sort_children_last
+   info - lib/components/ministry_card.dart:39:9 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:39:9 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:50:47 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:50:47 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:51:49 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/ministry_card.dart:51:49 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/money_display.dart:17:14 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/components/money_display.dart:17:14 - 'text' is deprecated and shouldn't be used. Use Component.text() instead. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+
+50 issues found.
