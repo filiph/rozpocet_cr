@@ -42,11 +42,11 @@ class App extends StatefulComponent {
 }
 
 class AppState extends State<App> {
-  int weeklyTaxes = 3372;
+  int weeklyTaxes = 3354;
   late List<BudgetMinistry> ministries;
 
   // Controller to handle direct input string before parsing
-  String inputText = "3372";
+  String inputText = "3354";
   bool showTaxInputError = false;
 
   // Custom Item Tracker State
@@ -120,12 +120,12 @@ class AppState extends State<App> {
           ),
           PresetLink(
             label: 'Průměrný občan ČR (včetně dětí a důchodců)',
-            amountStr: '3372',
+            amountStr: '3354',
             onSelected: onTaxChanged,
           ),
           PresetLink(
             label: 'Průměrný výdělečně činný občan ČR',
-            amountStr: '6306',
+            amountStr: '6269',
             onSelected: onTaxChanged,
           ),
         ]),
