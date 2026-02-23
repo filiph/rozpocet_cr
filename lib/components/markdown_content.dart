@@ -127,8 +127,8 @@ class MarkdownFooter extends StatelessComponent {
       h3([Component.text('Poděkování:')]),
       ul([
         li([
-          a(href: 'https://www.jan-martinek.com/cs/', [
-            Component.text('Janu Martínkovi'),
+          a(href: 'https://www.mahdalova-skop.cz/', [
+            Component.text('Michalu Škopovi'),
           ]),
           Component.text(
             ' za původní nápad ukazovat rozpočet na bankovkách a mincích z peněženky',
