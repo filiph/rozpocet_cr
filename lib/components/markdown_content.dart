@@ -52,6 +52,11 @@ class MarkdownFooter extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return div(classes: 'markdown-footer', [
+      p([
+        Component.text(
+          'Díky, že jste dočetli až sem. Pokud se vám projekt líbí, prosím sdílejte ho s vašimi blízkými.',
+        ),
+      ]),
       p(classes: 'signature', [Component.text('— Filip Hráček, únor 2026')]),
       h3([Component.text('Zdroje:')]),
       ul([
@@ -64,6 +69,11 @@ class MarkdownFooter extends StatelessComponent {
                 href:
                     'https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2025/vlada-schvalila-navrh-statniho-rozpoctu-na-rok-202-61433',
                 [Component.text('rozpočet na rok 2026')],
+              ),
+            ]),
+            li([
+              Component.text(
+                'neuvádím zdaleka všechny položky, je jich asi 150 a často jsou dost dost nicneříkající',
               ),
             ]),
           ]),
@@ -121,7 +131,7 @@ class MarkdownFooter extends StatelessComponent {
             Component.text('Janu Martínkovi'),
           ]),
           Component.text(
-            ' za původní nápad ukazovat rozpočet na penězích z peněženky',
+            ' za původní nápad ukazovat rozpočet na bankovkách a mincích z peněženky',
           ),
         ]),
         li([

@@ -57,15 +57,22 @@ class MinistryCard extends StatelessComponent {
             final subContribution =
                 (weeklyTaxBase *
                 (sub.amountBillionCzk / totalBudgetBillionCzk));
-            return div(classes: 'subitem-row', [
-              div(classes: 'subitem-info', [
-                div(classes: 'subitem-name', [Component.text(sub.name)]),
-                div(classes: 'subitem-amount', [
-                  Component.text('${formatAmountCzk(subContribution)} Kč'),
+            return div(
+              classes: 'subitem-row',
+              attributes: {
+                'title':
+                    '${formatAmountCzk(sub.amountBillionCzk)} mld. Kč ročně',
+              },
+              [
+                div(classes: 'subitem-info', [
+                  div(classes: 'subitem-name', [Component.text(sub.name)]),
+                  div(classes: 'subitem-amount', [
+                    Component.text('${formatAmountCzk(subContribution)} Kč'),
+                  ]),
                 ]),
-              ]),
-              MoneyDisplay(amountCzk: subContribution, compact: true),
-            ]);
+                MoneyDisplay(amountCzk: subContribution, compact: true),
+              ],
+            );
           }),
         ]),
     ]);

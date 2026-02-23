@@ -159,6 +159,18 @@ class AppState extends State<App> {
       // Custom item builder
       div(classes: 'custom-item-builder card', [
         h3([Component.text('Vytvořit vlastní položku')]),
+        p([
+          Component.text(
+            'Tahle karta je tady pro případy, kdy si chcete udělat obrázek o něčem, co není vypsáno výše. '
+            'Pokud se například dozvíte, že se plánuje nový výdaj vlády, který bude stát dvě a půl miliardy Kč, můžete níže vepsat 2.5. '
+            'Jenom nezapomínejte, že se tady bavíme o ročním rozpočtu - takže jestli vláda chce tento rok investovat do něčeho, z čeho bude Česko těžit dalších 10 let, tak tu částku vydělte deseti.',
+          ),
+        ]),
+        p([
+          Component.text(
+            'Existuje i zjednodušený výpočet, který zvládnete i z hlavy. Vemte si částku v miliardách Kč (třeba 4), a vynásobte ji 1,5x. Vyjde vám počet korun, které průměrný Čech za výdaj zaplatí každý týden.',
+          ),
+        ]),
         div(classes: 'input-group', [
           label(htmlFor: 'custom-name', [Component.text('Název: ')]),
           input(
