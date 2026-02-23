@@ -56,7 +56,7 @@ void main() {
         meta(
           attributes: {
             'property': 'og:image',
-            'content': 'https://fajfka.cz/rozpocet/social-image.jpg',
+            'content': 'https://fajfka.cz/rozpocet/images/social-image.png',
           },
         ),
         meta(attributes: {'property': 'og:type', 'content': 'article'}),
@@ -71,7 +71,7 @@ void main() {
         ),
         meta(
           name: 'twitter:image',
-          content: 'https://fajfka.cz/rozpocet/social-image.jpg',
+          content: 'https://fajfka.cz/rozpocet/images/social-image.png',
         ),
         meta(name: 'twitter:site', content: '@filiphracek'),
       ],

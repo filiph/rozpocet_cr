@@ -73,7 +73,7 @@ class MarkdownFooter extends StatelessComponent {
             ]),
             li([
               Component.text(
-                'neuvádím zdaleka všechny položky, je jich asi 150 a často jsou dost dost nicneříkající',
+                'neuvádím zdaleka všechny položky, je jich asi 150 a často jsou dost nicneříkající',
               ),
             ]),
           ]),

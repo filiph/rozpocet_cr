@@ -168,7 +168,7 @@ class AppState extends State<App> {
         ]),
         p([
           Component.text(
-            'Existuje i zjednodušený výpočet, který zvládnete i z hlavy. Vemte si částku v miliardách Kč (třeba 4), a vynásobte ji 1,5x. Vyjde vám počet korun, které průměrný Čech za výdaj zaplatí každý týden.',
+            'Existuje i zjednodušený výpočet, který zvládnete i z hlavy. Vemte si částku v miliardách Kč, a vynásobte ji 1,5x. Vyjde vám počet korun, které průměrný Čech za výdaj zaplatí každý týden. Takže třeba něco za 4 miliardy vyjde na 6 Kč týdně.',
           ),
         ]),
         div(classes: 'input-group', [
