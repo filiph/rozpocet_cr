@@ -24,6 +24,7 @@ void main() {
   runApp(
     Document(
       lang: 'cs',
+      base: '/rozpocet/',
       title: 'Státní rozpočet z peněženky',
       meta: {'viewport': 'width=device-width, initial-scale=1.0'},
       styles: [],
