@@ -113,17 +113,17 @@ class AppState extends State<App> {
         ul(classes: 'preset-links', [
           PresetLink(
             label:
-                'Dítě, které dostává 100 Kč týdně kapesné (státu dá jenom DPH)',
+                'Dítě, které dostává 100 Kč týdně kapesné (státu dá jenom 21% DPH)',
             amountStr: '21',
             onSelected: onTaxChanged,
           ),
           PresetLink(
-            label: 'Průměrný občan ČR (viz dole)',
+            label: 'Průměrný občan ČR (výpočet viz dole)',
             amountStr: '3354',
             onSelected: onTaxChanged,
           ),
           PresetLink(
-            label: 'Průměrný výdělečně činný občan ČR',
+            label: 'Průměrný výdělečně činný občan ČR (výpočet viz dole)',
             amountStr: '6269',
             onSelected: onTaxChanged,
           ),

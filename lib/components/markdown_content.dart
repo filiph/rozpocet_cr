@@ -54,7 +54,8 @@ class MarkdownFooter extends StatelessComponent {
     return div(classes: 'markdown-footer', [
       p([
         Component.text(
-          'Díky, že jste dočetli až sem. Pokud se vám projekt líbí, prosím sdílejte ho dál.',
+          'Díky, že jste dočetli až sem. '
+          'Pokud se vám projekt líbí, prosím sdílejte ho dál.',
         ),
       ]),
       p(classes: 'signature', [Component.text('— Filip Hráček, únor 2026')]),
@@ -64,7 +65,7 @@ class MarkdownFooter extends StatelessComponent {
           Component.text('výdaje'),
           ul([
             li([
-              Component.text('vládní '),
+              Component.text('oficiální vládní '),
               a(
                 href:
                     'https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2025/vlada-schvalila-navrh-statniho-rozpoctu-na-rok-202-61433',
@@ -84,12 +85,13 @@ class MarkdownFooter extends StatelessComponent {
           ),
           ul([
             li([
-              Component.text('celkové příjmy státu z '),
+              Component.text('celkové daňové příjmy státu z '),
               a(
                 href:
                     'https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2025/vlada-schvalila-navrh-statniho-rozpoctu-na-rok-202-61433',
                 [Component.text('rozpočtu na rok 2026')],
               ),
+              Component.text(' (1.909.164.963.778,- Kč)'),
             ]),
             li([
               Component.text('počet obyvatel '),
@@ -98,6 +100,7 @@ class MarkdownFooter extends StatelessComponent {
                     'https://csu.gov.cz/pocet-struktura-a-projekce-obyvatel?pocet=10&start=0&podskupiny=132&razeni=-datumVydani',
                 [Component.text('podle ČSÚ 2025')],
               ),
+              Component.text(' (10.909.500)'),
             ]),
             li([
               Component.text(
@@ -112,14 +115,13 @@ class MarkdownFooter extends StatelessComponent {
           ),
           ul([
             li([
-              Component.text(
-                'podíl ekonomicky aktivních obyvatel (53,5 %) ze ',
-              ),
+              Component.text('podíl ekonomicky aktivních obyvatel ze '),
               a(
                 href:
                     'https://scitani.gov.cz/ekonomicka-aktivita#skupina-1700475',
                 [Component.text('Sčítání 2021')],
               ),
+              Component.text(' (53,5 %)'),
             ]),
           ]),
         ]),
